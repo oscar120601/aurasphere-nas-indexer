@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraSphere — Pure-LAN Spatial Video & Photo Player for Meta Quest</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: rgba(16, 23, 38, 0.85);
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --violet: #a855f7;
+      --orange: #fb923c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang TC", sans-serif;
+      background: radial-gradient(circle at 18% 10%, #172554 0%, var(--bg) 52%, #04060c 100%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 48px 24px 80px; }
+    .hero { text-align: center; padding: 24px 0 40px; }
+    .badge {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan); font-size: 13px; font-weight: 600; margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(36px, 6vw, 56px); margin: 0 0 12px; letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #38bdf8 0%, #c084fc 55%, #fb923c 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .lead { font-size: 18px; color: var(--muted); max-width: 680px; margin: 0 auto 28px; }
+    .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 12px; text-decoration: none;
+      font-weight: 700; font-size: 15px; transition: transform 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #8b5cf6); color: #fff; }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,0.05); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 36px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+      backdrop-filter: blur(14px);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; color: #fff; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    footer {
+      margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      color: var(--muted); font-size: 13px;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">Meta Quest 3 &amp; 3S · Pure LAN SMB 2/3 · Zero Cloud</div>
+      <h1>AuraSphere</h1>
+      <p class="lead">
+        Your private spatial cinema &amp; 200,000-photo memory vault — engineered for high-bitrate 8K VR180/360 streaming, offline on-device AI 2D-to-3D depth, and effortless lying-down viewing.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#features">Explore Features</a>
+        <a class="btn btn-outline" href="privacy.html">Privacy Policy / 隱私權政策</a>
+      </div>
+    </div>
+
+    <div class="grid" id="features">
+      <div class="card">
+        <h3>🛏️ True Bed / Lay-Down Mode (+90°)</h3>
+        <p>Main window aligns automatically to your ceiling gaze. Persistent tilt angle carries across every next/previous video (2D, VR180 &amp; VR360) with gimbal-free stability.</p>
+      </div>
+      <div class="card">
+        <h3>🌐 Pinch-to-Rotate VR180 / VR360</h3>
+        <p>Grab anywhere in VR playback with one hand to smoothly adjust horizontal yaw and vertical elevation without distorting optical sphere geometry.</p>
+      </div>
+      <div class="card">
+        <h3>✨ Offline On-Device AI 2D→3D</h3>
+        <p>Convert standard 2D videos and high-resolution photos into immersive stereoscopic 3D directly on your headset — zero cloud uploads, zero subscription.</p>
+      </div>
+      <div class="card">
+        <h3>🚀 High-Bitrate Pure-SMB 2/3 Engine</h3>
+        <p>Custom read-ahead random-access buffer &amp; direct-to-surface MediaCodec decoding built for 4K/8K 60fps HEVC &amp; AV1 over Wi-Fi 6/6E.</p>
+      </div>
+      <div class="card">
+        <h3>🗺️ 200k+ Photo Library &amp; GPS World Map</h3>
+        <p>Instant Year/Month filtering, "On This Day" memories, 90fps clustered World Map, and an optional open-source NAS Docker Auto-Indexer.</p>
+      </div>
+      <div class="card">
+        <h3>🔒 100% Private Local Architecture</h3>
+        <p>All SMB credentials stay encrypted locally via Android Keystore AES-256-GCM. Optional PIN-protected Private Space keeps sensitive collections isolated.</p>
+      </div>
+    </div>
+
+    <footer>
+      <div>© 2026 AuraSphere. Built for Meta Horizon OS.</div>
+      <div>
+        <a href="privacy.html">Privacy Policy</a> ·
+        <a href="mailto:vivienne.lain@gmail.com">Support</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

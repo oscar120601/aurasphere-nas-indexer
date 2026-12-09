@@ -1,0 +1,26 @@
+services:
+  aurasphere-indexer:
+    build: .
+    container_name: aurasphere-indexer
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    environment:
+      # Set this to the EXACT LAN IP your Meta Quest uses to connect to this NAS (e.g. 192.168.1.100)
+      # 請填入頭盔連線到這台 NAS 時使用的區網 IP（例如 192.168.1.100），確保 shareKey 一致
+      - NAS_HOST_IP=192.168.1.100
+      - DOCKER_NAS_ROOT=/nas
+      - TZ=UTC
+    volumes:
+      # Map your NAS shared folders to /nas/<EXACT_SMB_SHARE_NAME>
+      # The folder name on the right MUST match the SMB share name configured in AuraSphere!
+      #
+      # Example 1 (Synology Photos / home folder):
+      # - /volume1/homes/YOUR_USERNAME:/nas/home
+      #
+      # Example 2 (General shared media folder):
+      # - /volume1/Media:/nas/Media
+      #
+      # Persist daily schedule configuration & sync backups:
+      - ./data:/nas/aurasphere-sync
+      - /volume1/Media:/nas/Media

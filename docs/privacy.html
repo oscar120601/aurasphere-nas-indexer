@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — AuraSphere</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: rgba(16, 23, 38, 0.9);
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang TC", sans-serif;
+      background: radial-gradient(circle at 15% 10%, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 40px 20px 80px;
+    }
+    .container {
+      max-width: 820px; margin: 0 auto;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 36px 32px;
+    }
+    h1 { margin-top: 0; color: #fff; font-size: 28px; }
+    h2 { color: var(--cyan); font-size: 18px; margin-top: 28px; }
+    p, li { color: #cbd5e1; font-size: 15px; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 36px 0; }
+    a { color: var(--cyan); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AuraSphere Privacy Policy</h1>
+    <div class="meta">Effective Date: December 9, 2026 · Package ID: <code>com.aurasphere.vr</code></div>
+
+    <h2>1. Overview &amp; Pure-LAN Design</h2>
+    <p>
+      AuraSphere is a local-network (LAN) spatial media player for Meta Horizon OS (Meta Quest).
+      We do <strong>not</strong> operate any user account system, analytics server, advertising SDK, or cloud storage backend.
+      Your media library stays 100% under your control on your own local network and headset.
+    </p>
+
+    <h2>2. Data Stored Locally on Your Headset</h2>
+    <ul>
+      <li><strong>SMB Server Credentials &amp; Bookmarks</strong>: Your LAN server IP/hostname, share names, usernames, passwords, and optional 4-digit Private Space PIN are stored exclusively on your headset using Android Keystore-backed <strong>AES-256-GCM</strong> encrypted preferences. They are never transmitted anywhere except directly to your own LAN SMB server.</li>
+      <li><strong>Local Media Index &amp; Thumbnail Cache</strong>: File paths, playback resume positions, cached thumbnails, and EXIF dates/GPS coordinates extracted from your own NAS files are stored strictly in the app's private local SQLite database and cache directory on your headset.</li>
+      <li><strong>On-Device AI Processing</strong>: All 2D-to-3D stereo depth estimation runs 100% offline on your headset's local processor (ONNX Runtime). No video frames or photos are ever sent to any external server.</li>
+    </ul>
+
+    <h2>3. External Network Access</h2>
+    <p>
+      AuraSphere connects only to your local Wi-Fi network (SMB 2/3 &amp; mDNS server discovery) with <strong>one</strong> optional exception:
+    </p>
+    <ul>
+      <li><strong>World Map Tiles (Optional)</strong>: Only when you explicitly open the <em>Map</em> view, the app requests standard map background tiles from public tile providers (CARTO / OpenStreetMap) corresponding to the visible map region. No photo files, filenames, personal identifiers, or SMB credentials are ever sent in these tile requests.</li>
+    </ul>
+
+    <h2>4. Data Collection, Sharing &amp; Deletion</h2>
+    <ul>
+      <li>We do <strong>not</strong> collect, sell, rent, or share any personal data with third parties.</li>
+      <li>You can delete all locally cached thumbnails inside <em>Library Manager</em>, or remove all app data completely at any time by uninstalling AuraSphere from your headset.</li>
+    </ul>
+
+    <h2>5. Contact</h2>
+    <p>
+      If you have questions about this Privacy Policy or AuraSphere, please open an issue on our public support repository or email:
+      <a href="mailto:vivienne.lain@gmail.com"><strong>vivienne.lain@gmail.com</strong></a>.
+    </p>
+
+    <hr class="divider" />
+
+    <h1>AuraSphere 隱私權政策（繁體中文摘要）</h1>
+    <p>
+      AuraSphere 為 100% 純區網（LAN）空間影音與相片播放器。本應用程式<strong>不建置任何雲端帳號系統、不內嵌廣告或追蹤 SDK、絕不上傳任何個人資料</strong>。
+    </p>
+    <ul>
+      <li><strong>本機加密儲存</strong>：您輸入的 NAS IP、SMB 帳號密碼與個人空間 4 位數存取碼皆透過 Android Keystore AES-256-GCM 加密僅存於頭盔本機，只會直接連線至您自己的區網伺服器。</li>
+      <li><strong>端側離線 AI 運算</strong>：所有 2D 轉 3D 空間景深運算均於頭盔本機離線完成，畫面與相片絕不離開您的區域網路。</li>
+      <li><strong>唯一外部網路連線</strong>：僅於您主動切換至「旅遊地圖」視圖時，會向公開地圖圖磚伺服器（CARTO / OpenStreetMap）載入地圖底圖，請求中不包含任何檔名、相片內容或個人資訊。</li>
+      <li><strong>資料刪除</strong>：您可隨時於頭盔「資料庫管理」清除快取，或直接移除本應用程式即可完整清除所有本機資料。</li>
+    </ul>
+  </div>
+</body>
+</html>
